@@ -1,0 +1,49 @@
+#!/bin/bash
+# Chạy một lần khi EC2 khởi động lần đầu (cloud-init, quyền root).
+# Xem log: sudo tail -f /var/log/cloud-init-output.log
+# Gói code: ${package_md5}
+# Không dùng "set -x" vì sẽ in mật khẩu ra log.
+set -euo pipefail
+
+dnf install -y nodejs22 unzip
+
+APP=/opt/quiz-app
+mkdir -p $APP
+
+# Instance profile mới tạo có thể cần vài chục giây mới dùng được, nên thử lại.
+for i in $(seq 1 30); do
+  if aws s3 cp "s3://${results_bucket}/deploy/backend.zip" $APP/backend.zip --region ${region}; then
+    break
+  fi
+  echo "Chua tai duoc goi code, thu lai lan $i"
+  sleep 10
+done
+
+rm -rf $APP/backend
+unzip -q -o $APP/backend.zip -d $APP/backend
+
+# CA của RDS để kết nối TLS có kiểm tra chứng chỉ (DB_SSL=verify).
+curl -fsSL -o $APP/global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
+
+cat > $APP/backend/.env <<'ENVEOF'
+DATABASE_URL=postgres://${db_username}:${db_password}@${db_host}:5432/${db_name}
+DB_SSL=verify
+DB_SSL_CA=/opt/quiz-app/global-bundle.pem
+ADMIN_KEY=${admin_key}
+PORT=80
+SERVE_FRONTEND=0
+RESULTS_BUCKET=${results_bucket}
+AWS_REGION=${region}
+ENVEOF
+
+chmod 600 $APP/backend/.env
+chown -R ec2-user:ec2-user $APP
+
+# Cài thư viện, tạo bảng và nạp câu hỏi (RDS đã sẵn sàng vì Terraform tạo RDS trước EC2).
+sudo -H -u ec2-user bash -c "cd $APP/backend && npm ci --omit=dev && npm run db:setup"
+
+cp $APP/backend/deploy/quiz.service /etc/systemd/system/quiz.service
+systemctl daemon-reload
+systemctl enable --now quiz
+
+echo "Quiz app da chay"

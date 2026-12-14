@@ -1,0 +1,21 @@
+# Copy vào /etc/systemd/system/quiz.service trên EC2, rồi:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now quiz
+# Xem log: journalctl -u quiz -f
+[Unit]
+Description=Quiz AWS nhom 8
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/opt/quiz-app/backend
+EnvironmentFile=/opt/quiz-app/backend/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=2
+# Cho phép tiến trình không phải root mở cổng 80.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

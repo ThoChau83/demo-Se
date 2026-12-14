@@ -1,0 +1,38 @@
+/* Màn hình điều khiển, chiếu lên máy chiếu nên chữ to. */
+.host-app { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px; }
+.host-app .brand { margin: 0 -24px 20px; padding: 14px 24px; }
+
+.status-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.badge { font-size: 22px; font-weight: 700; padding: 6px 16px; border-radius: 999px; background: var(--line); }
+.badge.open { background: var(--good); color: #fff; }
+.badge.closed { background: var(--dark); color: #fff; }
+.countdown { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.join-url { font-size: 20px; margin: 8px 0 20px; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; color: var(--muted); font-weight: 600; }
+.tile span { display: block; font-size: 44px; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 20px 0 6px; }
+.actions span { display: flex; gap: 10px; align-items: end; }
+label.inline { margin: 0; font-size: 13px; }
+label.inline input { width: 110px; padding: 10px; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.ghost { background: transparent; }
+
+.podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+.podium > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-align: center; }
+.podium .medal { font-size: 40px; }
+.podium .pname { font-size: 24px; font-weight: 700; }
+.podium .pmeta { color: var(--muted); }
+
+.cols { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+.table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.table th, .table td { padding: 8px 12px; text-align: left; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.table th { border-top: 0; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .cols { grid-template-columns: 1fr; }
+  .countdown { font-size: 40px; }
+}

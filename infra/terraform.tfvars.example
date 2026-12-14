@@ -1,0 +1,3 @@
+# Copy thành terraform.tfvars rồi sửa. terraform.tfvars không được commit.
+alert_email      = "ban@example.com"
+budget_limit_usd = 30

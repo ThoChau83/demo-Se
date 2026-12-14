@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Điều khiển quiz · Nhóm 8</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="host.css">
+</head>
+<body class="host">
+  <main class="host-app">
+    <header class="brand">
+      <span class="brand-title">Điều khiển quiz</span>
+      <span class="brand-sub">Nhóm 8 · SE347</span>
+    </header>
+
+    <section id="login" class="hidden">
+      <h1>Nhập admin key</h1>
+      <form id="login-form">
+        <label>Admin key<input id="key" type="password" autocomplete="off"></label>
+        <p id="login-error" class="error hidden"></p>
+        <button type="submit" class="btn primary">Vào</button>
+      </form>
+    </section>
+
+    <section id="dash" class="hidden">
+      <div class="status-row">
+        <span id="status-badge" class="badge"></span>
+        <span id="countdown" class="countdown"></span>
+      </div>
+      <p class="join-url">Link tham gia: <strong id="join-url"></strong></p>
+
+      <div class="tiles">
+        <div class="tile"><span id="t-joined">0</span>Đã vào phòng</div>
+        <div class="tile"><span id="t-started">0</span>Đã bắt đầu</div>
+        <div class="tile"><span id="t-submitted">0</span>Đã nộp</div>
+        <div class="tile"><span id="t-requests">0</span>Request API</div>
+      </div>
+
+      <div class="actions">
+        <span id="open-group" class="hidden">
+          <label class="inline">Thời gian (phút)
+            <input id="minutes" type="number" min="1" max="60" step="0.5" value="6">
+          </label>
+          <button id="btn-open" class="btn primary">Mở quiz</button>
+        </span>
+        <button id="btn-close" class="btn danger hidden">Đóng quiz ngay</button>
+        <button id="btn-export" class="btn hidden">Xuất lại CSV lên S3</button>
+        <button id="btn-csv" class="btn hidden">Tải CSV về máy</button>
+        <button id="btn-reset" class="btn ghost">Reset</button>
+        <button id="btn-logout" class="btn ghost">Thoát</button>
+      </div>
+      <p id="action-msg" class="muted"></p>
+      <p id="export-info" class="muted"></p>
+
+      <div id="results" class="hidden">
+        <div class="podium" id="podium"></div>
+        <div class="cols">
+          <div>
+            <h2>Bảng xếp hạng</h2>
+            <table class="table">
+              <thead><tr><th>#</th><th>MSSV</th><th>Họ tên</th><th>Đúng</th><th>Thời gian</th></tr></thead>
+              <tbody id="rank-body"></tbody>
+            </table>
+          </div>
+          <div>
+            <h2>Câu sai nhiều nhất</h2>
+            <div id="hard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="host.js"></script>
+</body>
+</html>

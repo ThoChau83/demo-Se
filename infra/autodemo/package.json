@@ -1,0 +1,9 @@
+{
+  "name": "quiz-autodemo",
+  "private": true,
+  "type": "module",
+  "description": "Tu dong thao tac trinh duyet cho video demo quiz-app",
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

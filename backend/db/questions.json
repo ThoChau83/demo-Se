@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "text": "Availability Zone là gì?",
+    "options": ["Một quốc gia có hạ tầng AWS", "Một hoặc nhiều data center tách biệt trong một Region", "Một điểm cache của CloudFront", "Một tài khoản AWS con"],
+    "correct": "B",
+    "explanation": "AZ là vị trí tách biệt bên trong một Region."
+  },
+  {
+    "id": 2,
+    "text": "EC2 gần nhất với mô hình dịch vụ nào?",
+    "options": ["IaaS", "PaaS", "SaaS", "On-premise"],
+    "correct": "A",
+    "explanation": "EC2 cho mình một máy ảo, nên là IaaS."
+  },
+  {
+    "id": 3,
+    "text": "Theo mô hình trách nhiệm chung, ai vá hệ điều hành trên EC2?",
+    "options": ["AWS", "Khách hàng", "Nhà sản xuất phần cứng", "Hệ thống tự vá, không ai cần lo"],
+    "correct": "B",
+    "explanation": "Hệ điều hành trên EC2 là phần của khách hàng."
+  },
+  {
+    "id": 4,
+    "text": "Cách an toàn nhất để ứng dụng trên EC2 truy cập S3 là gì?",
+    "options": ["Ghi access key vào code", "Commit file .env chứa access key lên Git", "Gắn IAM Role cho EC2", "Dùng tài khoản root"],
+    "correct": "C",
+    "explanation": "Role cấp thông tin đăng nhập tạm thời, code không cần khóa."
+  },
+  {
+    "id": 5,
+    "text": "Nên làm gì với tài khoản root?",
+    "options": ["Dùng cho công việc hằng ngày", "Chia sẻ cho cả nhóm", "Bật MFA và chỉ dùng khi thật cần", "Tạo access key để dùng trong code"],
+    "correct": "C",
+    "explanation": "Root có toàn quyền, nên phải bật MFA và hạn chế dùng."
+  },
+  {
+    "id": 6,
+    "text": "Đặc điểm nào đúng với Security Group?",
+    "options": ["Stateful, traffic phản hồi tự được cho phép", "Stateless, phải khai báo cả chiều về", "Chỉ dùng cho S3", "Chỉ kiểm soát traffic đi ra"],
+    "correct": "A",
+    "explanation": "Security Group là stateful, request được vào thì response được ra."
+  },
+  {
+    "id": 7,
+    "text": "Trong kiến trúc web, database nên đặt ở đâu?",
+    "options": ["Public subnet, có public IP", "S3", "CloudFront", "Private subnet"],
+    "correct": "D",
+    "explanation": "Đặt ở private subnet để internet không gọi thẳng vào."
+  },
+  {
+    "id": 8,
+    "text": "Dịch vụ nào phù hợp nhất để lưu ảnh người dùng tải lên?",
+    "options": ["IAM", "CloudWatch", "Route 53", "S3"],
+    "correct": "D",
+    "explanation": "S3 phù hợp để lưu file như ảnh."
+  },
+  {
+    "id": 9,
+    "text": "Mục đích chính của CloudFront là gì?",
+    "options": ["Phân phối nội dung qua edge để giảm độ trễ", "Quản lý người dùng", "Chạy truy vấn SQL", "Build Docker image"],
+    "correct": "A",
+    "explanation": "CloudFront là CDN, đưa nội dung đến gần người dùng."
+  },
+  {
+    "id": 10,
+    "text": "RDS Multi-AZ chủ yếu giải quyết vấn đề gì?",
+    "options": ["Tăng tốc độ đọc", "Tính sẵn sàng cao nhờ failover", "Giảm chi phí", "Lưu file tĩnh"],
+    "correct": "B",
+    "explanation": "Multi-AZ để sẵn sàng cao, Read Replica mới để chia tải đọc."
+  },
+  {
+    "id": 11,
+    "text": "Lambda tính phí chủ yếu theo gì?",
+    "options": ["Số tháng thuê cố định", "Số thành viên trong nhóm", "Số request và thời gian chạy", "Dung lượng mã nguồn"],
+    "correct": "C",
+    "explanation": "Lambda tính tiền theo số request và thời gian chạy."
+  },
+  {
+    "id": 12,
+    "text": "Dịch vụ AWS nào dùng để lưu Docker image?",
+    "options": ["ECR", "Route 53", "IAM", "CloudWatch"],
+    "correct": "A",
+    "explanation": "ECR là kho chứa Docker image."
+  },
+  {
+    "id": 13,
+    "text": "Dịch vụ nào dùng để theo dõi CPU và tạo cảnh báo?",
+    "options": ["IAM", "CloudFront", "Route 53", "CloudWatch"],
+    "correct": "D",
+    "explanation": "CloudWatch theo dõi số đo và tạo cảnh báo."
+  },
+  {
+    "id": 14,
+    "text": "Khi EC2 đã stop, khoản nào vẫn có thể bị tính phí?",
+    "options": ["vCPU", "RAM", "EBS volume", "Không có khoản nào"],
+    "correct": "C",
+    "explanation": "Stop thì hết tiền máy, nhưng EBS vẫn tính tiền."
+  },
+  {
+    "id": 15,
+    "text": "Trong demo, vì sao laptop không kết nối thẳng được vào RDS?",
+    "options": ["RDS chỉ chạy theo giờ cố định", "RDS ở private subnet và Security Group chỉ nhận từ EC2", "CloudFront chặn mọi lệnh SQL", "Laptop chưa cài Docker"],
+    "correct": "B",
+    "explanation": "Như demo vừa rồi: private subnet, Security Group chỉ nhận từ EC2."
+  }
+]

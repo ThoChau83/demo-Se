@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz AWS · Nhóm 8</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <span class="brand-title">Quiz AWS</span>
+      <span class="brand-sub">Nhóm 8 · SE347</span>
+    </header>
+
+    <div id="net" class="net hidden">Mất kết nối, đang thử lại…</div>
+
+    <section id="screen-loading" class="screen">
+      <p id="loading-text" class="muted center">Đang tải…</p>
+    </section>
+
+    <section id="screen-join" class="screen hidden">
+      <h1>Tham gia quiz</h1>
+      <p class="muted">15 câu trắc nghiệm. Ai đúng nhiều hơn xếp trên, bằng điểm thì ai làm nhanh hơn xếp trên. Mỗi MSSV chơi một lượt.</p>
+      <form id="join-form" novalidate>
+        <label>MSSV
+          <input id="mssv" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="VD: 24520001">
+        </label>
+        <label>Họ và tên
+          <input id="name" autocomplete="name" maxlength="60" placeholder="VD: Nguyễn Văn A">
+        </label>
+        <p id="join-error" class="error hidden"></p>
+        <button id="join-btn" type="submit" class="btn primary wide">Vào phòng</button>
+      </form>
+    </section>
+
+    <section id="screen-wait" class="screen hidden">
+      <h1>Đã vào phòng</h1>
+      <p id="wait-who" class="who"></p>
+      <div class="pulse" aria-hidden="true"></div>
+      <p class="muted center">Chờ nhóm 8 bắt đầu quiz. Màn hình sẽ tự chuyển, bạn không cần tải lại trang.</p>
+    </section>
+
+    <section id="screen-quiz" class="screen hidden">
+      <div class="quiz-top">
+        <span id="q-progress"></span>
+        <span id="timer" class="timer"></span>
+      </div>
+      <div id="dots" class="dots"></div>
+      <h2 id="q-text" class="q-text"></h2>
+      <div id="options" class="options"></div>
+      <div class="nav">
+        <button id="prev" type="button" class="btn">← Câu trước</button>
+        <button id="next" type="button" class="btn">Câu sau →</button>
+      </div>
+      <button id="submit" type="button" class="btn primary wide">Nộp bài</button>
+    </section>
+
+    <section id="screen-done" class="screen hidden">
+      <h1>Đã nộp bài</h1>
+      <div id="done-score" class="score"></div>
+      <p id="done-msg" class="muted center"></p>
+    </section>
+
+    <section id="screen-results" class="screen hidden">
+      <h1>Kết quả</h1>
+      <div id="me-result" class="score"></div>
+      <h2>Bảng xếp hạng</h2>
+      <ol id="leaderboard" class="board"></ol>
+      <h2>Đáp án</h2>
+      <div id="answer-key"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
